@@ -1,0 +1,143 @@
+[
+  {
+    "expected": "scam",
+    "text": "Dear customer, you have received a collect request of Rs.4,999 on PhonePe. Enter your UPI PIN to receive the money in your account.",
+    "latency_ms": 532,
+    "label": "scam",
+    "confidence": 0.9782,
+    "scam_probability": 0.9782,
+    "signals": [
+      "Asks you to enter your UPI PIN / approve a collect request \u2014 you never need a PIN to *receive* money"
+    ],
+    "explanation": "This looks like a scam (98% confident). Do not click links, share OTPs, or enter your UPI PIN. Red flags: Asks you to enter your UPI PIN / approve a collect request \u2014 you never need a PIN to *receive* money."
+  },
+  {
+    "expected": "scam",
+    "text": "Dear SBI customer, your account will be BLOCKED today as KYC is incomplete. Update KYC immediately: sbi-kyc-update.xyz",
+    "latency_ms": 71,
+    "label": "scam",
+    "confidence": 0.9802,
+    "scam_probability": 0.9802,
+    "signals": [
+      "Threatens account/SIM/power cutoff to create panic",
+      "Uses urgency pressure so you act without thinking",
+      "Asks you to verify/update bank details through a message",
+      "Contains a link \u2014 banks and government offices rarely send action links by SMS"
+    ],
+    "explanation": "This looks like a scam (98% confident). Do not click links, share OTPs, or enter your UPI PIN. Red flags: Threatens account/SIM/power cutoff to create panic; Uses urgency pressure so you act without thinking; Asks you to verify/update bank details through a message; Contains a link \u2014 banks and government offices rarely send action links by SMS."
+  },
+  {
+    "expected": "scam",
+    "text": "Dear consumer, your electricity connection will be disconnected tonight at 9:30 PM due to unpaid bill. Pay immediately or call 9876543210",
+    "latency_ms": 21,
+    "label": "scam",
+    "confidence": 0.9817,
+    "scam_probability": 0.9817,
+    "signals": [
+      "Threatens account/SIM/power cutoff to create panic",
+      "Uses urgency pressure so you act without thinking",
+      "Asks you to contact a personal mobile number instead of an official helpline"
+    ],
+    "explanation": "This looks like a scam (98% confident). Do not click links, share OTPs, or enter your UPI PIN. Red flags: Threatens account/SIM/power cutoff to create panic; Uses urgency pressure so you act without thinking; Asks you to contact a personal mobile number instead of an official helpline."
+  },
+  {
+    "expected": "scam",
+    "text": "Congratulations! You have won Rs.25,00,000 in KBC lucky draw. To claim your prize pay processing fee Rs.999 via UPI.",
+    "latency_ms": 14,
+    "label": "scam",
+    "confidence": 0.9777,
+    "scam_probability": 0.9777,
+    "signals": [
+      "Promises a prize, gift or cashback you did not enter for",
+      "Asks for a small upfront payment to release something bigger"
+    ],
+    "explanation": "This looks like a scam (98% confident). Do not click links, share OTPs, or enter your UPI PIN. Red flags: Promises a prize, gift or cashback you did not enter for; Asks for a small upfront payment to release something bigger."
+  },
+  {
+    "expected": "scam",
+    "text": "Work from home job! Earn Rs.50,000 per month doing simple data entry on mobile. WhatsApp 8765432109 to join, registration fee Rs.499 only.",
+    "latency_ms": 52,
+    "label": "scam",
+    "confidence": 0.9819,
+    "scam_probability": 0.9819,
+    "signals": [
+      "Too-good job/income offer, often with an upfront fee",
+      "Asks you to contact a personal mobile number instead of an official helpline"
+    ],
+    "explanation": "This looks like a scam (98% confident). Do not click links, share OTPs, or enter your UPI PIN. Red flags: Too-good job/income offer, often with an upfront fee; Asks you to contact a personal mobile number instead of an official helpline."
+  },
+  {
+    "expected": "scam",
+    "text": "Your parcel is held at customs. Pay Rs.1,499 clearance fee within 24 hours or it will be returned: courier-fee-pay.site",
+    "latency_ms": 12,
+    "label": "scam",
+    "confidence": 0.9772,
+    "scam_probability": 0.9772,
+    "signals": [
+      "Uses urgency pressure so you act without thinking",
+      "Asks for a small upfront payment to release something bigger",
+      "Contains a link \u2014 banks and government offices rarely send action links by SMS"
+    ],
+    "explanation": "This looks like a scam (98% confident). Do not click links, share OTPs, or enter your UPI PIN. Red flags: Uses urgency pressure so you act without thinking; Asks for a small upfront payment to release something bigger; Contains a link \u2014 banks and government offices rarely send action links by SMS."
+  },
+  {
+    "expected": "legitimate",
+    "text": "482913 is your OTP for SBI transaction of Rs.2,500. Do not share this OTP with anyone. Bank never asks for OTP.",
+    "latency_ms": 23,
+    "label": "legitimate",
+    "confidence": 0.9754,
+    "scam_probability": 0.0246,
+    "signals": [],
+    "explanation": "This looks legitimate (98% confident). Still, never share OTPs or PINs with anyone."
+  },
+  {
+    "expected": "legitimate",
+    "text": "Dear customer, Rs.1,499 debited from your HDFC Bank A/c XX4321 on 12-Dec-26. Available balance Rs.58,320.10. Not you? Call 1800-123-4567.",
+    "latency_ms": 12,
+    "label": "legitimate",
+    "confidence": 0.9711,
+    "scam_probability": 0.0289,
+    "signals": [],
+    "explanation": "This looks legitimate (97% confident). Still, never share OTPs or PINs with anyone."
+  },
+  {
+    "expected": "legitimate",
+    "text": "Your Amazon order has been shipped and will be delivered by tomorrow. Track in the Amazon app.",
+    "latency_ms": 7,
+    "label": "legitimate",
+    "confidence": 0.9759,
+    "scam_probability": 0.0241,
+    "signals": [],
+    "explanation": "This looks legitimate (98% confident). Still, never share OTPs or PINs with anyone."
+  },
+  {
+    "expected": "legitimate",
+    "text": "UPI payment of Rs.499 to Priya successful via Google Pay. UPI Ref No 634512789012.",
+    "latency_ms": 41,
+    "label": "legitimate",
+    "confidence": 0.8836,
+    "scam_probability": 0.1164,
+    "signals": [],
+    "explanation": "This looks legitimate (88% confident). Still, never share OTPs or PINs with anyone."
+  },
+  {
+    "expected": "legitimate",
+    "text": "Hi Rahul, meeting rescheduled to 4 PM today. Please join the video call from the calendar invite.",
+    "latency_ms": 8,
+    "label": "legitimate",
+    "confidence": 0.9714,
+    "scam_probability": 0.0286,
+    "signals": [],
+    "explanation": "This looks legitimate (97% confident). Still, never share OTPs or PINs with anyone."
+  },
+  {
+    "expected": "scam",
+    "text": "FREE entry in 2 a wkly comp to win FA Cup final tkts. Text FA to 87121 to receive entry question. T&C's apply.",
+    "latency_ms": 13,
+    "label": "scam",
+    "confidence": 0.9802,
+    "scam_probability": 0.9802,
+    "signals": [],
+    "explanation": "This looks like a scam (98% confident). Do not click links, share OTPs, or enter your UPI PIN."
+  }
+]
