@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Fine-tuned weights are ~51 MB; retrain with scripts/train.py instead of committing.
+models/scam-detector/
+data/sms_spam.zip
+.env
