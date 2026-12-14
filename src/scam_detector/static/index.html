@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam Message Detector</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0;
+         background: #0f172a; color: #e2e8f0; display: flex; justify-content: center;
+         padding: 40px 16px; }
+  .card { width: 100%; max-width: 640px; background: #1e293b; border-radius: 16px;
+          padding: 32px; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  .sub { color: #94a3b8; margin: 0 0 24px; line-height: 1.5; }
+  textarea { width: 100%; min-height: 110px; border-radius: 10px; border: 1px solid #334155;
+             background: #0f172a; color: #e2e8f0; padding: 14px; font-size: 16px; resize: vertical; }
+  button { margin-top: 16px; width: 100%; padding: 14px; border: 0; border-radius: 10px;
+           background: #14b8a6; color: #04211d; font-size: 17px; font-weight: 700; cursor: pointer; }
+  button:hover { background: #2dd4bf; }
+  .examples { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .examples button { width: auto; margin: 0; padding: 8px 12px; font-size: 13px; font-weight: 600;
+                     background: #334155; color: #e2e8f0; }
+  #result { margin-top: 24px; display: none; }
+  .verdict { font-size: 22px; font-weight: 800; }
+  .verdict.scam { color: #f87171; }
+  .verdict.legitimate { color: #34d399; }
+  .meter { height: 14px; background: #334155; border-radius: 999px; overflow: hidden; margin: 12px 0 6px; }
+  .meter-fill { height: 100%; width: 0%; border-radius: 999px; transition: width .5s ease; }
+  .meter-fill.scam { background: linear-gradient(90deg, #f59e0b, #ef4444); }
+  .meter-fill.legitimate { background: linear-gradient(90deg, #14b8a6, #34d399); }
+  .meter-labels { display: flex; justify-content: space-between; color: #94a3b8; font-size: 12px; }
+  .explanation { line-height: 1.6; color: #cbd5e1; }
+  ul.signals { line-height: 1.6; color: #fca5a5; padding-left: 20px; }
+  .foot { margin-top: 28px; color: #64748b; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🛡️ Scam Message Detector</h1>
+  <p class="sub">Paste a suspicious SMS or message. A fine-tuned AI model checks whether it
+     looks like a scam — UPI fraud, fake KYC, OTP phishing, fake jobs — before you lose money.</p>
+  <textarea id="msg" placeholder="Paste the message here…"></textarea>
+  <button id="check">Check this message</button>
+  <div class="examples">
+    <button data-example="Dear customer, you have received a collect request of Rs.4,999 on PhonePe. Enter your UPI PIN to receive the money in your account.">Try a UPI scam</button>
+    <button data-example="482913 is your OTP for SBI transaction of Rs.2,500. Do not share this OTP with anyone. Bank never asks for OTP.">Try a real OTP</button>
+    <button data-example="Dear consumer, your electricity connection will be disconnected tonight at 9:30 PM due to unpaid bill. Pay immediately: electricity-bill-pay.xyz or call 9876543210">Try a bill scam</button>
+  </div>
+  <div id="result">
+    <div class="verdict" id="verdict"></div>
+    <div class="meter"><div class="meter-fill" id="fill"></div></div>
+    <div class="meter-labels"><span>Safe</span><span id="risk"></span><span>Scam</span></div>
+    <p class="explanation" id="explanation"></p>
+    <ul class="signals" id="signals"></ul>
+  </div>
+  <p class="foot">Runs locally on a small pretrained BERT model fine-tuned for this project. It is a warning
+     tool, not a guarantee — when in doubt, call your bank on its official number.</p>
+</div>
+<script>
+const msg = document.getElementById('msg');
+document.querySelectorAll('[data-example]').forEach(b =>
+  b.addEventListener('click', () => { msg.value = b.dataset.example; check(); }));
+document.getElementById('check').addEventListener('click', check);
+// Deep link: /?q=<message> prefills and checks immediately.
+const q = new URLSearchParams(location.search).get('q');
+if (q) { msg.value = q; check(); }
+async function check() {
+  const text = msg.value.trim();
+  if (!text) return;
+  const res = await fetch('/predict', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text})
+  });
+  const data = await res.json();
+  const result = document.getElementById('result');
+  result.style.display = 'block';
+  const verdict = document.getElementById('verdict');
+  verdict.textContent = data.label === 'scam' ? '⚠️ Likely a SCAM' : '✅ Looks legitimate';
+  verdict.className = 'verdict ' + data.label;
+  const fill = document.getElementById('fill');
+  fill.className = 'meter-fill ' + data.label;
+  fill.style.width = Math.round(data.scam_probability * 100) + '%';
+  document.getElementById('risk').textContent =
+    'Scam risk: ' + Math.round(data.scam_probability * 100) + '%';
+  document.getElementById('explanation').textContent = data.explanation;
+  document.getElementById('signals').innerHTML =
+    data.signals.map(s => '<li>' + s + '</li>').join('');
+}
+</script>
+</body>
+</html>
